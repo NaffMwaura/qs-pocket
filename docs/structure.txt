@@ -30,14 +30,22 @@
     index.ts       public API
 
 3. platform/sync/
-    outbox.ts        queue of local changes
-    pushQueue.ts     sends changes to Supabase in order, with retry/backoff
-    pull.ts          fetches remote changes since a per-table cursor
-    conflict.ts      resolution policy
-    triggers.ts      when to sync
-    status.ts        state for the UI indicator
+    supabaseClient.ts  single Supabase client wrapper
+    outbox.ts          queue of local changes
+    pushQueue.ts       sends changes to Supabase in order, with retry/backoff
+    pull.ts            fetches remote changes since a per-table cursor
+    conflict.ts        resolution policy
+    triggers.ts        when to sync
+    status.ts          state for the UI indicator
 
-4. modules/takeoff/
+4. frontend/src/
+└── platform/
+    └── db/
+        ├── index.ts          # Exports the `db` Dexie instance and helper types
+        ├── schema.ts         # Table names, TypeScript record interfaces, and outbox types
+        └── migrations.ts     # Versioned Dexie `.version(1).stores({...})` definitions
+
+5. modules/takeoff/
     domain/
         scale.ts         calibrate(pointA, pointB, realDistance) -> pixelsPerMetre
         geometry.ts      polylineLength, polygonArea, deductions
@@ -46,20 +54,11 @@
     pdf/               PDF page to tiled raster, with a zoom cap for low-memory phones
     ui/
     index.ts           exposes "createMeasurementFromShape()" to the measurement module
-
-5. frontend/src/
-    └── platform/
-        └── db/
-            ├── index.ts          # Exports the `db` Dexie instance and helper types
-            ├── schema.ts         # Table names, TypeScript record interfaces, and outbox types
-            └── migrations.ts     # Versioned Dexie `.version(1).stores({...})` definitions
-            
+    
 6. QS-Pocket/
-    docs/                  ARCHITECTURE.md, decisions/ (ADRs), notes (move notes.txt here)
+    docs/                  ARCHITECTURE.md, decisions/ (ADRs), structure.txt, notes
     frontend/              the PWA
     backend/               Supabase project, not a custom server
         supabase/
-        migrations/        SQL schema + row-level security
-        functions/         edge functions (ai-analyze, ...)
-
-    
+            migrations/    SQL schema + row-level security
+            functions/     edge functions (ai-analyze, ...)
