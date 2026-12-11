@@ -1,3 +1,4 @@
+//Table names, TypeScript record interfaces, and outbox types
 export type SyncStatus = 'pending' | 'synced' | 'conflict';
 
 export interface SyncMetadata {

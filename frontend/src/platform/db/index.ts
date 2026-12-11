@@ -1,4 +1,5 @@
-import Dexie, { type Table } from 'dexie';
+ //Exports the `db` Dexie instance and helper types
+ import Dexie, { type Table } from 'dexie';
 import { applyMigrations } from './migrations';
 import type {
   AiSuggestionRecord,

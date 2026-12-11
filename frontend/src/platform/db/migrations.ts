@@ -1,3 +1,4 @@
+//Versioned Dexie `.version(1).stores({...})` definitions
 import type Dexie from 'dexie';
 
 export function applyMigrations(db: Dexie): void {
