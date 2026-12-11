@@ -1,3 +1,5 @@
+======> Sprint 0 / 0.5 — Foundation <========
+
 Part 1: Initialize Supabase CLI Inside backend/
 
     ==>pnpm dlx supabase init
@@ -45,3 +47,20 @@ Part 3: Link Your Local backend/ to the Cloud Project
     The command to push
         pnpm dlx supabase db push --remote
 
+
+Part 4:
+       ->Dexie Structure Under frontend/src/platform/db/
+         Place your Dexie setup under frontend/src/platform/db/ so it stays pure infrastructure with no business rules:
+
+         ** pnpm add dexie dexie-react-hooks react-router-dom zustand zod decimal.js
+            pnpm add -D vitest fake-indexeddb prettier vite-plugin-pwa
+
+Part 5:
+    -->Create the frontend Supabase client (frontend/src/platform/sync/supabaseClient.ts) + frontend/.env.local 
+        (with VITE_SUPABASE_URL and your anon/publishable key) + .env.example, keeping @supabase/supabase-js isolated to that single file.
+
+        Create frontend/src/platform/sync/supabaseClient.ts
+
+Part 6:
+        create your first pure domain function and its Vitest unit test 
+          inside frontend/src/modules/measurement/domain/
