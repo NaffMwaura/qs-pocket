@@ -9,6 +9,21 @@ export default defineConfig([
   globalIgnores(['dist']),
   {
     files: ['**/*.{ts,tsx}'],
+    ignores: ['src/platform/sync/supabaseClient.ts'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        paths: [
+          {
+            name: '@supabase/supabase-js',
+            message:
+              'Import `supabase` from `@platform/sync/supabaseClient` instead of importing `@supabase/supabase-js` directly.',
+          },
+        ],
+      },
+    ],
+  },
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
