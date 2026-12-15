@@ -64,3 +64,16 @@ Part 5:
 Part 6:
         create your first pure domain function and its Vitest unit test 
           inside frontend/src/modules/measurement/domain/
+
+====== Sprint 1 Overview: Projects & BOQ Items (Offline-First + Outbox) =========
+
+Sprint 1 turns your empty Dexie tables into a real, working local data layer for 
+ Projects and BOQ Items—still 100% offline-first against Dexie, with every write atomically queueing an entry in outbox so you're ready for sync later.
+
+
+    1. Shared Utilities (Shared/lib)
+    2. Projects Foundation (/modules/projects/)
+    3. Bill of Quantities (BOQ) Items
+    4. App Shell Wiring (App/)
+
+    
