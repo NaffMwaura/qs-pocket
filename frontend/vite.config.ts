@@ -1,16 +1,20 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
+import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+const fromSrc = (subpath: string) =>
+  fileURLToPath(new URL(`./src/${subpath}`, import.meta.url));
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(),tailwindcss()],
   resolve: {
     alias: {
-      '@app': new URL('./src/app', import.meta.url).pathname,
-      '@platform': new URL('./src/platform', import.meta.url).pathname,
-      '@modules': new URL('./src/modules', import.meta.url).pathname,
-      '@shared': new URL('./src/shared', import.meta.url).pathname,
+      '@app': fromSrc('app'),
+      '@platform': fromSrc('platform'),
+      '@modules': fromSrc('modules'),
+      '@shared': fromSrc('shared'),
     },
   },
-})
+});
