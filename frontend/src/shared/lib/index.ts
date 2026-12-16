@@ -5,3 +5,4 @@ export {
   formatCents,
   majorToCents,
 } from './money';
+export { ThemeProvider, useTheme, type ThemeMode } from './theme';
