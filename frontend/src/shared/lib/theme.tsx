@@ -22,12 +22,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    const isDark = theme === 'dark';
+    root.classList.toggle('dark', isDark);
     window.localStorage.setItem(STORAGE_KEY, theme);
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', isDark ? '#0b1220' : '#f8fafc');
+    }
   }, [theme]);
 
   const setTheme = (mode: ThemeMode) => setThemeState(mode);
