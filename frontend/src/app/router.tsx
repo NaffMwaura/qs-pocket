@@ -1,12 +1,17 @@
+import { useState } from 'react';
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, FileSpreadsheet, Ruler } from 'lucide-react';
 import { BoqPage } from '@modules/boq';
+import { MeasurementPage } from '@modules/measurement';
 import { ProjectsPage, useProject } from '@modules/projects';
 import { PageLoader } from '@shared/ui';
 import { AppShell } from './AppShell';
 
+type WorkspaceTab = 'boq' | 'measurements';
+
 function ProjectsRoute() {
   const navigate = useNavigate();
+
   return (
     <ProjectsPage
       onSelectProject={(projectId) => {
@@ -20,6 +25,7 @@ function ProjectWorkspacePlaceholder() {
   const { projectId } = useParams<{ projectId: string }>();
   const navigate = useNavigate();
   const project = useProject(projectId);
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('boq');
 
   if (project === undefined) {
     return <PageLoader label="Opening project workspace..." />;
@@ -62,12 +68,41 @@ function ProjectWorkspacePlaceholder() {
         <h1 className="text-xl font-semibold tracking-tight text-fg">{project.name}</h1>
         <p className="mt-1 text-sm tabular-nums text-muted">
           {project.location ?? 'No location'} · {project.currency} · Retention:{' '}
-          {(project.retentionBps / 100).toFixed(2)}%
+          {(project.retentionBps / 100).toFixed(2)}% · VAT: {(project.vatBps / 100).toFixed(2)}%
         </p>
       </div>
 
-      {/* BOQ lives right here */}
-      <BoqPage projectId={project.id} currency={project.currency} />
+      <div className="flex flex-wrap gap-2 border-b border-border pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab('boq')}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${activeTab === 'boq'
+              ? 'bg-primary text-on-primary'
+              : 'border border-border bg-surface text-fg hover:bg-bg'
+            }`}
+        >
+          <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+          BOQ
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('measurements')}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${activeTab === 'measurements'
+              ? 'bg-primary text-on-primary'
+              : 'border border-border bg-surface text-fg hover:bg-bg'
+            }`}
+        >
+          <Ruler className="h-4 w-4" aria-hidden="true" />
+          Measurement Book
+        </button>
+      </div>
+
+      {activeTab === 'boq' ? (
+        <BoqPage projectId={project.id} currency={project.currency} />
+      ) : (
+        <MeasurementPage projectId={project.id} />
+      )}
     </section>
   );
 }
