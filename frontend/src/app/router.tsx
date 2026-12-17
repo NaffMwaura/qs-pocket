@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ProjectsPage, useProject } from '../modules/projects';
-import { PageLoader } from '../shared/ui';
+import { ArrowLeft } from 'lucide-react';
+import { BoqPage } from '@modules/boq';
+import { ProjectsPage, useProject } from '@modules/projects';
+import { PageLoader } from '@shared/ui';
 import { AppShell } from './AppShell';
 
 function ProjectsRoute() {
@@ -23,26 +25,49 @@ function ProjectWorkspacePlaceholder() {
     return <PageLoader label="Opening project workspace..." />;
   }
 
+  if (project === null) {
+    return (
+      <section className="space-y-4">
+        <button
+          type="button"
+          onClick={() => navigate('/projects')}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to Projects
+        </button>
+
+        <div className="rounded-xl border border-border bg-surface p-5 shadow-xs">
+          <h1 className="text-lg font-semibold text-fg">Project not found</h1>
+          <p className="mt-1 text-sm text-muted">
+            This project may have been archived or does not exist locally.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="space-y-4">
+    <section className="space-y-6">
       <button
         type="button"
         onClick={() => navigate('/projects')}
-        className="text-xs font-medium text-amber-600 hover:underline dark:text-amber-400"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
       >
-        ← Back to Projects
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Back to Projects
       </button>
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
-        <h1 className="text-xl font-bold tracking-tight">{project.name}</h1>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="rounded-xl border border-border bg-surface p-5 shadow-xs">
+        <h1 className="text-xl font-semibold tracking-tight text-fg">{project.name}</h1>
+        <p className="mt-1 text-sm tabular-nums text-muted">
           {project.location ?? 'No location'} · {project.currency} · Retention:{' '}
           {(project.retentionBps / 100).toFixed(2)}%
         </p>
-        <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-300">
-          BOQ & Measurement tabs coming right next in Sprint 1.
-        </p>
       </div>
+
+      {/* BOQ lives right here */}
+      <BoqPage projectId={project.id} currency={project.currency} />
     </section>
   );
 }
