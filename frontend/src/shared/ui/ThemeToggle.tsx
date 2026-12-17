@@ -1,4 +1,4 @@
-import { useTheme } from '@shared/lib/theme';
+import { useTheme } from '@shared/lib';
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -8,9 +8,9 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-      className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-xs transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-fg transition hover:bg-bg"
     >
-      <span className="h-2 w-2 rounded-full bg-amber-500" />
+      <span className="h-2.5 w-2.5 rounded-full bg-primary" />
       {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
     </button>
   );

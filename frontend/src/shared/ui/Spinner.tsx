@@ -3,21 +3,37 @@ interface SpinnerProps {
   label?: string;
 }
 
-const SIZE_CLASSES = {
-  sm: 'h-4 w-4 border-2',
-  md: 'h-8 w-8 border-[3px]',
-  lg: 'h-11 w-11 border-4',
+const CONTAINER_SIZES = {
+  sm: 'h-4 w-4',
+  md: 'h-8 w-8',
+  lg: 'h-12 w-12',
 };
+
+const DOT_SIZES = {
+  sm: 'h-1 w-1',
+  md: 'h-2 w-2',
+  lg: 'h-2.5 w-2.5',
+};
+
+const DOT_POSITIONS = [
+  'top-0 left-1/2 -translate-x-1/2 opacity-100',
+  'right-0 top-1/2 -translate-y-1/2 opacity-75',
+  'bottom-0 left-1/2 -translate-x-1/2 opacity-50',
+  'left-0 top-1/2 -translate-y-1/2 opacity-25',
+];
 
 export function Spinner({ size = 'md', label }: SpinnerProps) {
   return (
-    <div className="inline-flex flex-col items-center justify-center gap-2" role="status">
-      <span
-        className={`${SIZE_CLASSES[size]} animate-spin rounded-full border-zinc-300 border-t-amber-600 dark:border-zinc-700 dark:border-t-amber-400`}
-      />
-      {label && (
-        <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">{label}</span>
-      )}
+    <div className="inline-flex flex-col items-center justify-center gap-2.5" role="status">
+      <div className={`relative ${CONTAINER_SIZES[size]} animate-spin`}>
+        {DOT_POSITIONS.map((positionClass, index) => (
+          <span
+            key={index}
+            className={`absolute rounded-full bg-primary ${DOT_SIZES[size]} ${positionClass}`}
+          />
+        ))}
+      </div>
+      {label && <span className="text-sm font-medium text-muted">{label}</span>}
     </div>
   );
 }
@@ -25,7 +41,7 @@ export function Spinner({ size = 'md', label }: SpinnerProps) {
 /**
  * Full-area route/page transition loader used during navigation and lazy route loads.
  */
-export function PageLoader({ label = 'Loading workspace...' }: { label?: string }) {
+export function PageLoader({ label = 'Loading...' }: { label?: string }) {
   return (
     <div className="flex min-h-[50vh] w-full items-center justify-center">
       <Spinner size="lg" label={label} />
