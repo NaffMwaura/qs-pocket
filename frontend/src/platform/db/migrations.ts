@@ -1,17 +1,16 @@
-//Versioned Dexie `.version(1).stores({...})` definitions
 import type Dexie from 'dexie';
 
 export function applyMigrations(db: Dexie): void {
-  // Version 1: Core offline-first QS tables + sync outbox & cursors
+  // Version 1: Core offline-first QS tables + ordered outbox & sync cursors
   db.version(1).stores({
-    projects: 'id, updatedAt, syncStatus, deletedAt',
+    projects: 'id, updatedAt, serverUpdatedAt, syncStatus, deletedAt',
     boqItems:
-      'id, projectId, [projectId+updatedAt], [projectId+section], code, syncStatus, deletedAt',
+      'id, projectId, parentId, [projectId+sortOrder], code, syncStatus, deletedAt',
     measurements:
-      'id, projectId, boqItemId, [projectId+boqItemId], [projectId+updatedAt], supersedesId, syncStatus, deletedAt',
+      'id, projectId, boqItemId, [projectId+measuredAt], supersedesId, syncStatus, deletedAt',
     aiSuggestions:
-      'id, projectId, [projectId+status], [projectId+updatedAt], targetTable, syncStatus, deletedAt',
-    outbox: 'id, tableName, recordId, projectId, createdAt',
+      'id, projectId, analysisStatus, status, [projectId+status], targetTable, syncStatus, deletedAt',
+    outbox: '++seq, id, tableName, recordId, projectId, nextRetryAt, createdAt',
     syncCursors: 'tableName',
   });
 }

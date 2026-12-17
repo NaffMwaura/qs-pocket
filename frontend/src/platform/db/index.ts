@@ -1,5 +1,5 @@
- //Exports the `db` Dexie instance and helper types
- import Dexie, { type Table } from 'dexie';
+// Exports the `db` Dexie instance and helper types
+import Dexie, { type Table } from 'dexie';
 import { applyMigrations } from './migrations';
 import type {
   AiSuggestionRecord,
@@ -15,7 +15,7 @@ export class QSPocketDatabase extends Dexie {
   boqItems!: Table<BoqItemRecord, string>;
   measurements!: Table<MeasurementRecord, string>;
   aiSuggestions!: Table<AiSuggestionRecord, string>;
-  outbox!: Table<OutboxRecord, string>;
+  outbox!: Table<OutboxRecord, number>;
   syncCursors!: Table<SyncCursorRecord, string>;
 
   constructor() {
