@@ -70,3 +70,4 @@ export function calculateLineTotalCents(
 
   return qty.mul(rate).toDecimalPlaces(0, Decimal.ROUND_HALF_UP).toNumber();
 }
+export const QUANTITY_DECIMALS = 4;
