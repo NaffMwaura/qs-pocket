@@ -11,7 +11,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsNavigating(true);
-    const timer = window.setTimeout(() => setIsNavigating(false), 180);
+    const timer = window.setTimeout(() => setIsNavigating(false), 1500);
     return () => window.clearTimeout(timer);
   }, [location.pathname]);
 
