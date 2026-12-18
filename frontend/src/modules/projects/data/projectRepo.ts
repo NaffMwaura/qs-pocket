@@ -2,21 +2,6 @@ import { db, type OutboxRecord, type ProjectRecord } from '@platform/db';
 import { generateId } from '@shared/lib';
 import { normalizeProjectInput, type CreateProjectInput } from '../domain/projectRules';
 
-export async function listActiveProjects(): Promise<ProjectRecord[]> {
-  const rows = await db.projects.toArray();
-  return rows
-    .filter((p) => p.deletedAt === null)
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-}
-
-export async function getProjectById(id: string): Promise<ProjectRecord | undefined> {
-  const project = await db.projects.get(id);
-  if (!project || project.deletedAt !== null) {
-    return undefined;
-  }
-  return project;
-}
-
 export async function createProject(input: CreateProjectInput): Promise<ProjectRecord> {
   const normalized = normalizeProjectInput(input);
   const now = new Date().toISOString();
@@ -25,12 +10,23 @@ export async function createProject(input: CreateProjectInput): Promise<ProjectR
   const record: ProjectRecord = {
     id,
     name: normalized.name,
+    buildingName: normalized.buildingName,
+    clientName: normalized.clientName,
+    contractorName: normalized.contractorName,
+    contractForm: normalized.contractForm,
     location: normalized.location,
+    startDate: normalized.startDate,
+    expectedEndDate: normalized.expectedEndDate,
     currency: normalized.currency,
     retentionBps: normalized.retentionBps,
-    createdBy: normalized.createdBy,
+    vatBps: normalized.vatBps,
+    withholdingTaxBps: normalized.withholdingTaxBps,
     createdAt: now,
+    createdBy: normalized.createdBy,
     updatedAt: now,
+    updatedBy: normalized.createdBy,
+    serverUpdatedAt: null,
+    version: 1,
     deletedAt: null,
     syncStatus: 'pending',
   };
@@ -44,28 +40,29 @@ export async function createProject(input: CreateProjectInput): Promise<ProjectR
     payload: { ...record },
     createdAt: now,
     retryCount: 0,
+    nextRetryAt: null,
     lastError: null,
   };
 
   await db.transaction('rw', db.projects, db.outbox, async () => {
     await db.projects.put(record);
-    await db.outbox.put(outboxEntry);
+    await db.outbox.add(outboxEntry);
   });
 
   return record;
 }
 
-export async function softDeleteProject(id: string): Promise<void> {
+export async function softDeleteProject(id: string, actor = 'local-user'): Promise<void> {
   const existing = await db.projects.get(id);
-  if (!existing || existing.deletedAt !== null) {
-    return;
-  }
+  if (!existing || existing.deletedAt !== null) return;
 
   const now = new Date().toISOString();
   const updated: ProjectRecord = {
     ...existing,
     deletedAt: now,
     updatedAt: now,
+    updatedBy: actor,
+    version: existing.version + 1,
     syncStatus: 'pending',
   };
 
@@ -74,15 +71,16 @@ export async function softDeleteProject(id: string): Promise<void> {
     tableName: 'projects',
     recordId: updated.id,
     projectId: updated.id,
-    operation: 'delete',
-    payload: { id: updated.id, deletedAt: updated.deletedAt, updatedAt: updated.updatedAt },
+    operation: 'upsert',
+    payload: { ...updated },
     createdAt: now,
     retryCount: 0,
+    nextRetryAt: null,
     lastError: null,
   };
 
   await db.transaction('rw', db.projects, db.outbox, async () => {
     await db.projects.put(updated);
-    await db.outbox.put(outboxEntry);
+    await db.outbox.add(outboxEntry);
   });
 }
