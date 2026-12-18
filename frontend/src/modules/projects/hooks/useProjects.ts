@@ -16,12 +16,14 @@ export function useProjects(): ProjectRecord[] {
   return projects;
 }
 
-export function useProject(projectId: string | undefined): ProjectRecord | undefined {
+export function useProject(
+  projectId: string | undefined
+): ProjectRecord | null | undefined {
   return useLiveQuery(
     async () => {
-      if (!projectId) return undefined;
+      if (!projectId) return null;
       const row = await db.projects.get(projectId);
-      return row && row.deletedAt === null ? row : undefined;
+      return row && row.deletedAt === null ? row : null;
     },
     [projectId],
     undefined
