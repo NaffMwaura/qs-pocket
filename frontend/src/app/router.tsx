@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, FileSpreadsheet, Ruler } from 'lucide-react';
+import { ArrowLeft, Calculator, FileSpreadsheet, Ruler } from 'lucide-react';
 import { BoqPage } from '@modules/boq';
 import { MeasurementPage } from '@modules/measurement';
 import { ProjectsPage, useProject } from '@modules/projects';
+import { ValuationPage } from '@modules/valuation';
 import { PageLoader } from '@shared/ui';
 import { AppShell } from './AppShell';
 
-type WorkspaceTab = 'boq' | 'measurements';
+type WorkspaceTab = 'boq' | 'measurements' | 'valuation';
 
 function ProjectsRoute() {
   const navigate = useNavigate();
@@ -76,10 +77,11 @@ function ProjectWorkspacePlaceholder() {
         <button
           type="button"
           onClick={() => setActiveTab('boq')}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${activeTab === 'boq'
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
+            activeTab === 'boq'
               ? 'bg-primary text-on-primary'
               : 'border border-border bg-surface text-fg hover:bg-bg'
-            }`}
+          }`}
         >
           <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
           BOQ
@@ -88,21 +90,33 @@ function ProjectWorkspacePlaceholder() {
         <button
           type="button"
           onClick={() => setActiveTab('measurements')}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${activeTab === 'measurements'
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
+            activeTab === 'measurements'
               ? 'bg-primary text-on-primary'
               : 'border border-border bg-surface text-fg hover:bg-bg'
-            }`}
+          }`}
         >
           <Ruler className="h-4 w-4" aria-hidden="true" />
           Measurement Book
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('valuation')}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
+            activeTab === 'valuation'
+              ? 'bg-primary text-on-primary'
+              : 'border border-border bg-surface text-fg hover:bg-bg'
+          }`}
+        >
+          <Calculator className="h-4 w-4" aria-hidden="true" />
+          Valuation
+        </button>
       </div>
 
-      {activeTab === 'boq' ? (
-        <BoqPage projectId={project.id} currency={project.currency} />
-      ) : (
-        <MeasurementPage projectId={project.id} />
-      )}
+      {activeTab === 'boq' && <BoqPage projectId={project.id} currency={project.currency} />}
+      {activeTab === 'measurements' && <MeasurementPage projectId={project.id} />}
+      {activeTab === 'valuation' && <ValuationPage project={project} />}
     </section>
   );
 }
