@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Calculator, FileSpreadsheet, Ruler } from 'lucide-react';
+import { ArrowLeft, Calculator, FileDiff, FileSpreadsheet, Ruler } from 'lucide-react';
 import { BoqPage } from '@modules/boq';
 import { MeasurementPage } from '@modules/measurement';
 import { ProjectsPage, useProject } from '@modules/projects';
 import { ValuationPage } from '@modules/valuation';
+import { VariationsPage } from '@modules/variations';
 import { PageLoader } from '@shared/ui';
 import { AppShell } from './AppShell';
 
-type WorkspaceTab = 'boq' | 'measurements' | 'valuation';
+type WorkspaceTab = 'boq' | 'measurements' | 'valuation' | 'variations';
 
 function ProjectsRoute() {
   const navigate = useNavigate();
@@ -112,11 +113,27 @@ function ProjectWorkspacePlaceholder() {
           <Calculator className="h-4 w-4" aria-hidden="true" />
           Valuation
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('variations')}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
+            activeTab === 'variations'
+              ? 'bg-primary text-on-primary'
+              : 'border border-border bg-surface text-fg hover:bg-bg'
+          }`}
+        >
+          <FileDiff className="h-4 w-4" aria-hidden="true" />
+          Variations
+        </button>
       </div>
 
       {activeTab === 'boq' && <BoqPage projectId={project.id} currency={project.currency} />}
       {activeTab === 'measurements' && <MeasurementPage projectId={project.id} />}
       {activeTab === 'valuation' && <ValuationPage project={project} />}
+      {activeTab === 'variations' && (
+        <VariationsPage projectId={project.id} currency={project.currency} />
+      )}
     </section>
   );
 }
